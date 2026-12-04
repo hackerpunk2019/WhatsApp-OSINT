@@ -1,0 +1,27 @@
+# WAHA backend for the OSINT suite (lab).
+#   docker compose -f docker-compose.waha.yml up -d
+#   Dashboard: http://127.0.0.1:3000/dashboard  (scan QR, session default)
+#   .env:
+#     WAHA_URL=http://127.0.0.1:3000
+#     WAHA_SESSION=default
+#     WAHA_API_KEY=change-me
+
+services:
+  waha:
+    image: devlikeapro/waha:latest
+    container_name: wa-osint-waha
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      WAHA_DASHBOARD_ENABLED: "true"
+      WHATSAPP_SWAGGER_ENABLED: "true"
+      WAHA_API_KEY: "change-me"
+      # Keep presence subscriptions useful
+      WAHA_PRESENCE_AUTO_ONLINE: "true"
+      WAHA_PRESENCE_AUTO_ONLINE_DURATION_SECONDS: "90"
+    volumes:
+      - waha_sessions:/app/.sessions
+
+volumes:
+  waha_sessions:
